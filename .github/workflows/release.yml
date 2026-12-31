@@ -1,0 +1,29 @@
+name: Release DMG
+on:
+  push:
+    branches: [main]
+    paths: ['**.swift', 'build.sh', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dmg:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build app
+        run: sh build.sh
+      - name: Make DMG
+        run: |
+          mkdir dmg
+          cp -R "R50i Studio.app" dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "R50i Studio" -srcfolder dmg -ov -format UDZO R50iStudio.dmg
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v0.1.$GITHUB_RUN_NUMBER" R50iStudio.dmg \
+            --target "$GITHUB_SHA" --prerelease \
+            --title "R50i Studio 0.1.$GITHUB_RUN_NUMBER (beta)" \
+            --notes "Early test build for Apple silicon, macOS 26 or later. Not notarised: after the first blocked launch, use System Settings > Privacy & Security > Open Anyway."

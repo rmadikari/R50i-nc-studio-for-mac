@@ -18,5 +18,5 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 codesign --force --sign - "$APP"
-echo "Built. Opening..."
-open "$APP"
+echo "Built."
+[ -n "$CI" ] || open "$APP"
