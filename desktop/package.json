@@ -1,0 +1,24 @@
+{
+  "name": "bud-studio",
+  "productName": "Bud Studio",
+  "version": "1.0.0",
+  "description": "Unofficial controls for Soundcore earbuds and headphones",
+  "author": "rmadikari",
+  "license": "GPL-3.0-only",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --publish never" },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "electron": "^38.0.0", "electron-builder": "^26.0.0" },
+  "build": {
+    "appId": "io.github.rmadikari.budstudio",
+    "files": ["main.js", "backend.js", "preload.js", "index.html", "app.js", "style.css", "bud3d.js", "node_modules/three/build/**"],
+    "extraResources": [{ "from": "bin", "to": "bin" }, { "from": "../LICENSE", "to": "LICENSE.txt" }],
+    "mac": {
+      "target": ["dmg"], "identity": null,
+      "extendInfo": { "NSBluetoothAlwaysUsageDescription": "Bud Studio reads and changes your earbud and headphone settings." }
+    },
+    "afterPack": "./sign.js",
+    "win": { "target": ["nsis"] },
+    "artifactName": "BudStudio-${os}-${arch}.${ext}"
+  }
+}

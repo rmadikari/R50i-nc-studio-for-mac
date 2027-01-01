@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Bud Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><div class="seg" id="kind"></div><button class="primary" id="connect">Connect device</button></header>
+  <div class="models" id="models" role="group" aria-label="Model"></div>
+  <p id="status" role="status"></p>
+  <section class="card" id="picker" hidden><h2>Pick your device</h2><div id="devices" class="list"></div></section>
+  <section class="card">
+    <h1 id="name"></h1>
+    <div id="stage"><span id="ripple"></span></div>
+    <div id="battery"></div>
+  </section>
+  <div id="controls"></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

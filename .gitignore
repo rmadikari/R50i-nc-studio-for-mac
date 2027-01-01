@@ -1,2 +1,5 @@
 .DS_Store
 *.app/
+node_modules/
+desktop/bin/
+desktop/dist/

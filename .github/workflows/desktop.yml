@@ -1,0 +1,65 @@
+name: Desktop app (Mac and Windows)
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Oppzippy/OpenSCQ30
+          ref: b9d2bab0ce94dfd4cfe24ecded80b8c50150f817
+          path: openscq30
+      - name: Build device tool
+        shell: bash
+        run: |
+          (cd openscq30 && cargo build --release -p openscq30-cli --features bundled-dependencies)
+          mkdir -p desktop/bin
+          cp openscq30/target/release/openscq30${{ runner.os == 'Windows' && '.exe' || '' }} desktop/bin/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build app
+        working-directory: desktop
+        run: |
+          npm ci
+          npm run dist
+      - name: Check device tool with a demo device
+        shell: bash
+        run: |
+          T=desktop/bin/openscq30${{ runner.os == 'Windows' && '.exe' || '' }}
+          $T paired-devices add --demo -a 00:00:00:00:00:01 -m SoundcoreA3959
+          $T device -a 00:00:00:00:00:01 setting -g ambientSoundMode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ runner.os }}
+          path: |
+            desktop/dist/*.dmg
+            desktop/dist/*.exe
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "desktop-v1.0.$GITHUB_RUN_NUMBER" out/* \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Bud Studio 1.0.$GITHUB_RUN_NUMBER (beta)" \
+            --notes "Mac (Apple silicon) .dmg and Windows .exe. Early build, not yet tested on real earbuds or headphones. Neither is signed with a paid certificate. Source: this repository, plus OpenSCQ30 at commit b9d2bab0ce94dfd4cfe24ecded80b8c50150f817 (GPL-3.0)."
