@@ -1,4 +1,4 @@
-# 🎧 Bud Studio
+# 🎧 BudStudio - Soundcore Headphone Controller for Mac and Windows
 
 ## Control your Soundcore earbuds and headphones from your computer
 

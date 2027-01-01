@@ -61,5 +61,5 @@ jobs:
         run: |
           gh release create "desktop-v1.0.$GITHUB_RUN_NUMBER" out/* \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
-            --title "Bud Studio 1.0.$GITHUB_RUN_NUMBER" \
+            --title "BudStudio - Soundcore Headphone Controller for Mac and Windows (1.0.$GITHUB_RUN_NUMBER)" \
             --notes "Bud Studio for Mac (M1 or newer, .dmg) and Windows (.exe). If your computer blocks it: on Mac use System Settings > Privacy & Security > Open Anyway; on Windows choose More info > Run anyway. Guide: see the README. Source: this repository, plus OpenSCQ30 at commit b9d2bab0ce94dfd4cfe24ecded80b8c50150f817 (GPL-3.0)."
