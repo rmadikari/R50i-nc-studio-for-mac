@@ -6,7 +6,7 @@ Change noise cancelling and sound settings on your **Mac** or **Windows PC**, wi
 
 Free and open source. Unofficial, not made by Anker or Soundcore.
 
-> ⚠️ **This is a beta (early version).** It has been tested with pretend devices only, not yet with real earbuds or headphones.
+> ✅ Works on **Mac** and **Windows**. Not every model has been tested yet.
 
 ---
 
@@ -14,8 +14,8 @@ Free and open source. Unofficial, not made by Anker or Soundcore.
 
 | Your computer | Download |
 |---|---|
-| 🍎 **Mac** with an M1 chip or newer | [**Download for Mac**](https://github.com/rmadikari/R50i-nc-studio-for-mac/releases/download/desktop-v1.0.1/BudStudio-mac-arm64.dmg) |
-| 🪟 **Windows** PC | [**Download for Windows**](https://github.com/rmadikari/R50i-nc-studio-for-mac/releases/download/desktop-v1.0.1/BudStudio-win-x64.exe) |
+| 🍎 **Mac** with an M1 chip or newer | [**Download for Mac**](https://github.com/rmadikari/R50i-nc-studio-for-mac/releases/latest/download/BudStudio-mac-arm64.dmg) |
+| 🪟 **Windows** PC | [**Download for Windows**](https://github.com/rmadikari/R50i-nc-studio-for-mac/releases/latest/download/BudStudio-win-x64.exe) |
 
 ---
 
